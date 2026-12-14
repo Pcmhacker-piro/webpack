@@ -1,7 +1,7 @@
 "use strict";
 
 const { ModuleFederationPlugin } = require("../../../../").container;
-const { ConsumeSharedPlugin, ProvideSharedPlugin } =
+const { ConsumeSharedPlugin, ProvideSharedPlugin, SharePlugin } =
 	require("../../../../").sharing;
 
 /** @import { Configuration } from "../../../../" */
@@ -14,6 +14,10 @@ module.exports = {
 	},
 	module: {
 		rules: [
+			{
+				test: /client-entry\.js$/,
+				layer: "client"
+			},
 			{
 				test: /server-entry\.js$/,
 				layer: "server"
@@ -59,6 +63,24 @@ module.exports = {
 						version: "1.0.0",
 						shareScope: "server",
 						layer: "server"
+					}
+				}
+			]
+		}),
+		new SharePlugin({
+			shared: [
+				{
+					"common-pkg": {
+						issuerLayer: "client",
+						layer: "common",
+						shareScope: "client"
+					}
+				},
+				{
+					"common-pkg": {
+						issuerLayer: "server",
+						layer: "common",
+						shareScope: "server"
 					}
 				}
 			]

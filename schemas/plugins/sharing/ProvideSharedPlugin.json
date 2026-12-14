@@ -40,12 +40,14 @@
         "issuerLayer": {
           "description": "Match only modules imported from the specified layer.",
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "added": "5.114.0"
         },
         "layer": {
           "description": "Layer in which the provided shared module should be placed.",
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "added": "5.114.0"
         },
         "shareKey": {
           "description": "Key in the share scope under which the shared modules should be stored.",

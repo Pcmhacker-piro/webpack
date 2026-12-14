@@ -3,6 +3,7 @@
 	"version": "1.0.0",
 	"dependencies": {
 		"auto-pkg": "^1.0.0",
+		"common-pkg": "^1.0.0",
 		"mf-pkg": "^1.0.0"
 	}
 }

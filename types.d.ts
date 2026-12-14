@@ -5687,15 +5687,7 @@ declare interface ConsumesConfig {
 	 */
 	import?: string | false;
 	include?: SharedModuleFilter;
-
-	/**
-	 * Match only modules imported from the specified layer.
-	 */
 	issuerLayer?: string;
-
-	/**
-	 * Layer in which the consumed shared module should be placed.
-	 */
 	layer?: string;
 
 	/**
@@ -31966,15 +31958,7 @@ declare interface ProvidesConfig {
 	eager?: boolean;
 	exclude?: SharedModuleFilter;
 	include?: SharedModuleFilter;
-
-	/**
-	 * Match only modules imported from the specified layer.
-	 */
 	issuerLayer?: string;
-
-	/**
-	 * Layer in which the provided shared module should be placed.
-	 */
 	layer?: string;
 
 	/**
@@ -36169,15 +36153,7 @@ declare interface SharedConfig {
 	 */
 	import?: string | false;
 	include?: SharedModuleFilter;
-
-	/**
-	 * Match only modules imported from the specified layer.
-	 */
 	issuerLayer?: string;
-
-	/**
-	 * Layer in which the shared module should be placed.
-	 */
 	layer?: string;
 
 	/**

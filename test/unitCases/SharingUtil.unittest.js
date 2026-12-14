@@ -4,6 +4,7 @@ const ProvideSharedModule = require("../../lib/sharing/ProvideSharedModule");
 const {
 	addMatchedConfig,
 	findMatchingConfig,
+	findMatchingProvideConfigs,
 	normalizeVersion
 } = require("../../lib/sharing/utils");
 const { makePathsRelative } = require("../../lib/util/identifier");
@@ -73,6 +74,71 @@ describe("findMatchingConfig", () => {
 		expect(findMatchingConfig(configs, null)).toEqual({
 			shareScope: "default"
 		});
+	});
+
+	it("preserves last-wins precedence among equally specific entries", () => {
+		const configs = [
+			{ shareScope: "old" },
+			{ shareScope: "new" },
+			{ shareScope: "old-rsc", issuerLayer: "rsc" },
+			{ shareScope: "new-rsc", issuerLayer: "rsc" }
+		];
+		expect(findMatchingConfig(configs, null)).toEqual({ shareScope: "new" });
+		expect(findMatchingConfig(configs, "rsc")).toEqual({
+			shareScope: "new-rsc",
+			issuerLayer: "rsc"
+		});
+	});
+});
+
+describe("findMatchingProvideConfigs", () => {
+	it("registers all distinct share scopes matching the layer", () => {
+		const configs = [
+			{
+				shareScope: "client",
+				shareKey: "pkg",
+				issuerLayer: "common",
+				version: "1.0.0"
+			},
+			{
+				shareScope: "server",
+				shareKey: "pkg",
+				issuerLayer: "common",
+				version: "1.0.0"
+			},
+			{
+				shareScope: "server",
+				shareKey: "pkg",
+				issuerLayer: "common",
+				version: "2.0.0"
+			},
+			{
+				shareScope: "default",
+				shareKey: "pkg",
+				version: "1.0.0"
+			}
+		];
+		expect(findMatchingProvideConfigs(configs, "common")).toEqual([
+			{
+				shareScope: "client",
+				shareKey: "pkg",
+				issuerLayer: "common",
+				version: "1.0.0"
+			},
+			{
+				shareScope: "server",
+				shareKey: "pkg",
+				issuerLayer: "common",
+				version: "2.0.0"
+			}
+		]);
+		expect(findMatchingProvideConfigs(configs, null)).toEqual([
+			{
+				shareScope: "default",
+				shareKey: "pkg",
+				version: "1.0.0"
+			}
+		]);
 	});
 });
 

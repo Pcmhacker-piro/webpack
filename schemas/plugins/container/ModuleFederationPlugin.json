@@ -426,12 +426,14 @@
         "issuerLayer": {
           "description": "Match only modules imported from the specified layer.",
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "added": "5.114.0"
         },
         "layer": {
           "description": "Layer in which the shared module should be placed.",
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "added": "5.114.0"
         },
         "packageName": {
           "description": "Package name to determine required version from description file. This is only needed when package name can't be automatically determined from request.",

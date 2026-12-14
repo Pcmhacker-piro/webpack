@@ -1,3 +1,4 @@
+import { loadClientCommon } from "./client-entry";
 import { loadServer } from "./server-entry";
 
 it("should support layers across ConsumeSharedPlugin, ProvideSharedPlugin, and ModuleFederationPlugin", async () => {
@@ -7,12 +8,14 @@ it("should support layers across ConsumeSharedPlugin, ProvideSharedPlugin, and M
 	const [
 		clientAuto,
 		clientMf,
-		[serverAuto, serverMf],
+		clientCommon,
+		[serverAuto, serverMf, serverCommon],
 		clientRelFactory,
 		serverRelFactory
 	] = await Promise.all([
 		import("auto-pkg"),
 		import("mf-pkg"),
+		loadClientCommon(),
 		loadServer(),
 		__webpack_share_scopes__.client.rel["1.0.0"].get(),
 		__webpack_share_scopes__.server.rel["1.0.0"].get()
@@ -27,6 +30,11 @@ it("should support layers across ConsumeSharedPlugin, ProvideSharedPlugin, and M
 	expect(clientMf.__layerTag).toBe(undefined);
 	expect(serverMf.name).toBe("mf-pkg");
 	expect(serverMf.__layerTag).toBe("server");
+
+	expect(clientCommon.name).toBe("common-pkg");
+	expect(serverCommon.name).toBe("common-pkg");
+	expect(Object.keys(__webpack_share_scopes__.client)).toContain("common-pkg");
+	expect(Object.keys(__webpack_share_scopes__.server)).toContain("common-pkg");
 
 	expect(clientRelFactory().name).toBe("direct-rel");
 	expect(clientRelFactory().__layerTag).toBe(undefined);
