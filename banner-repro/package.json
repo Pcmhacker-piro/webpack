@@ -1,0 +1,11 @@
+{
+  "name": "webpack-banner-repro",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs development",
+    "production": "node build.cjs production"
+  },
+  "devDependencies": {
+    "webpack": "5.114.5"
+  }
+}
